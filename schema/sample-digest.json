@@ -1,0 +1,23 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "RenewalDigest morning embed (sample)",
+  "type": "object",
+  "properties": {
+    "delivery_time_utc": { "const": "08:00" },
+    "retry_window_days": { "const": 5 },
+    "failed_renewals": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "username": { "type": "string" },
+          "plan": { "type": "string" },
+          "amount_usd": { "type": "number" },
+          "days_left_in_retry_window": { "type": "integer", "minimum": 0, "maximum": 5 }
+        },
+        "required": ["username", "plan", "amount_usd", "days_left_in_retry_window"]
+      }
+    },
+    "contains_member_pii": { "const": false }
+  }
+}
